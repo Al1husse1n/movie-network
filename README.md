@@ -134,16 +134,6 @@ ruff check . && ruff format --check .
 
 ---
 
-## What I Learned Building This
-
-This project was built as a portfolio piece over ~3 months (89 commits from May to July 2026). Key technical takeaways:
-
-1. **Normalizing external data** — Replacing ad-hoc `JSONField` blobs with proper `Movie`, `Show`, and `Genre` models enabled features (top-rated queries, genre-based recommendations, and skill progression) that were previously impossible.
-2. **Real-time at the consumer level** — Django Channels + Redis channel layers + Alpine.js gives a responsive, native-app feel without SPA complexity. The reconnect-with-backoff helper in `base.html` handles flaky network connections gracefully.
-3. **Cache invalidation is hard** — A 24h TTL on TMDB responses reduced API latency from ~400ms to ~1ms (a 400x speedup), but required thoughtful cache key namespacing and strict test isolation.
-4. **Fail fast, fail loud, fail safe** — Every WebSocket broadcast is wrapped in a fault-tolerant `broadcast_to_group` helper that logs exceptions but never propagates them. Background async glitches never break synchronous HTTP responses.
-5. **Test-per-endpoint discipline** — Test coverage grew to 260 unit and integration tests (92% total coverage), catching critical boundary bugs (such as `update_watchlist` return values and missing ID parameters).
-
 ---
 
 ## Limitations
